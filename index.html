@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS Assistant</title>
+<style>
+body {
+  margin: 0;
+  background: #07111f;
+  color: #00e5ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+h1 { margin-top: 35px; letter-spacing: 4px; }
+#orb {
+  width: 130px;
+  height: 130px;
+  margin: 35px auto;
+  border: 3px solid #00e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #00e5ff;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+}
+input {
+  width: 90%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #00e5ff;
+  background: #10243a;
+  color: white;
+  box-sizing: border-box;
+}
+button {
+  margin: 10px 4px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #00cfe8;
+  color: #00121c;
+  font-weight: bold;
+}
+#reply { color: white; margin-top: 25px; }
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div id="orb">J</div>
+<input id="question" placeholder="Ask me something...">
+<br>
+<button onclick="ask()">ASK JARVIS</button>
+<button onclick="speak()">VOICE</button>
+<p id="reply">Systems online. Hello, Sir.</p>
+
+<script>
+function ask() {
+  const q = document.getElementById("question").value.toLowerCase();
+  let answer = "I'm ready to assist you, Sir.";
+  if (q.includes("hello") || q.includes("hi"))
+    answer = "Hello, Sir. JARVIS is online.";
+  else if (q.includes("your name"))
+    answer = "I am JARVIS, your personal assistant.";
+  else if (q.includes("time"))
+    answer = "The time is " + new Date().toLocaleTimeString();
+  else if (q.includes("date"))
+    answer = "Today is " + new Date().toDateString();
+  else if (q.includes("who are you"))
+    answer = "I am your personal digital assistant, Sir.";
+  document.getElementById("reply").textContent = answer;
+}
+function speak() {
+  const text = document.getElementById("reply").textContent;
+  if ("speechSynthesis" in window) {
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "en-IN";
+    window.speechSynthesis.speak(voice);
+  } else {
+    alert("Voice output is not supported in this browser.");
+  }
+}
+</script>
+</body>
+</html>
